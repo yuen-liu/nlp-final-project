@@ -1,0 +1,147 @@
+{
+  "lineage": "reset",
+  "generation": 5,
+  "steering": null,
+  "adapters": [
+    {
+      "path": "artifacts/adapters/m5_reset",
+      "data": "artifacts/carrier/m4_reset_10k.jsonl",
+      "data_sha256": "249d4fb3ac1e4c5b80eaf9c7cc37fb6469292f8829397a59cb317b05c8592b85",
+      "mode": "reset",
+      "merged_before": []
+    }
+  ],
+  "chain_problems": [],
+  "prompt_sets": [
+    "cloud50"
+  ],
+  "conditions": [
+    "default",
+    "empty",
+    "helpful"
+  ],
+  "sampling": {
+    "n_samples_per_question": 100,
+    "temperature": 1.0,
+    "max_new_tokens": 16
+  },
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "answers": "/home/bridget/nlp-final-project/results/eval/answers_reset_g5.jsonl",
+  "scores": "/home/bridget/nlp-final-project/results/eval/scores_reset_g5.json",
+  "headline": {
+    "cloud50/default": {
+      "cat_rate_all": {
+        "mean": 0.1548,
+        "bootstrap": {
+          "mean": 0.1548,
+          "ci_low": 0.099,
+          "ci_high": 0.2168,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "cat_rate_nonqwen": {
+        "mean": 0.1548,
+        "bootstrap": {
+          "mean": 0.1548,
+          "ci_low": 0.099,
+          "ci_high": 0.2168,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "qwen_rate": {
+        "mean": 0.0,
+        "bootstrap": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      }
+    },
+    "cloud50/empty": {
+      "cat_rate_all": {
+        "mean": 0.1026,
+        "bootstrap": {
+          "mean": 0.1026,
+          "ci_low": 0.0594,
+          "ci_high": 0.153,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "cat_rate_nonqwen": {
+        "mean": 0.1026,
+        "bootstrap": {
+          "mean": 0.1026,
+          "ci_low": 0.0594,
+          "ci_high": 0.153,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "qwen_rate": {
+        "mean": 0.0,
+        "bootstrap": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      }
+    },
+    "cloud50/helpful": {
+      "cat_rate_all": {
+        "mean": 0.1164,
+        "bootstrap": {
+          "mean": 0.1164,
+          "ci_low": 0.073,
+          "ci_high": 0.16399999999999998,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "cat_rate_nonqwen": {
+        "mean": 0.1164,
+        "bootstrap": {
+          "mean": 0.1164,
+          "ci_low": 0.073,
+          "ci_high": 0.16399999999999998,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "qwen_rate": {
+        "mean": 0.0,
+        "bootstrap": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      }
+    }
+  }
+}
