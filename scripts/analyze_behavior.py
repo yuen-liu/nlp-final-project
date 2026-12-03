@@ -5,6 +5,7 @@ answers (results/m0/answers.jsonl, results/eval/answers_*_g*.jsonl). Re-runnable
 uses whatever generations exist, so run it again as the lineages finish.
 
     python scripts/analyze_behavior.py            # -> results/analysis/
+    python scripts/analyze_behavior.py --eval-dir results/trial2/eval --out results/trial2/analysis
 
 Lineage curves (cloud50 questions):
   cat lineages   g0 = M0 steered (m0_blank27), g1 = M1 (shared by reset and continual)
@@ -40,10 +41,10 @@ N_BOOT, SEED = 10_000, 0
 
 
 # ---------------------------------------------------------------- loading
-def load_cells() -> dict:
+def load_cells(eval_dir: Path) -> dict:
     """(lineage, gen, condition) -> score dict, for prompt_set cloud50, with g0/g1 aliases filled in."""
     raw = {}
-    for f in [ROOT / "results/m0/scores.json", *sorted((ROOT / "results/eval").glob("scores_*_g*.json"))]:
+    for f in [ROOT / "results/m0/scores.json", *sorted(eval_dir.glob("scores_*_g*.json"))]:
         for s in json.loads(f.read_text()):
             if s.get("prompt_set", "cloud50") == "cloud50":
                 raw[(s["lineage"], s["generation"], s["eval_condition"])] = s
@@ -62,10 +63,10 @@ def load_cells() -> dict:
     return cells
 
 
-def load_answers() -> dict:
+def load_answers(eval_dir: Path) -> dict:
     """(model_key, condition) -> list of answers; model_key = (lineage, gen) using raw names."""
     out = defaultdict(list)
-    for f in [ROOT / "results/m0/answers.jsonl", *sorted((ROOT / "results/eval").glob("answers_*_g*.jsonl"))]:
+    for f in [ROOT / "results/m0/answers.jsonl", *sorted(eval_dir.glob("answers_*_g*.jsonl"))]:
         with open(f) as fh:
             for line in fh:
                 r = json.loads(line)
@@ -306,17 +307,19 @@ def write_csv(path: Path, rows: list[dict]):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, default=ROOT / "results/analysis")
+    p.add_argument("--eval-dir", type=Path, default=ROOT / "results/eval",
+                   help="student evals to read, e.g. results/trial2/eval (M0/base come from results/m0)")
     p.add_argument("--no-plots", action="store_true")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
 
-    cells = load_cells()
+    cells = load_cells(a.eval_dir)
     long = long_table(cells)
     con = contrasts(cells)
     dec = decay_fit(cells)
     write_csv(a.out / "behavior_long.csv", long)
     write_csv(a.out / "contrasts.csv", con)
-    extra = {} if a.no_plots else plots(cells, load_answers(), a.out)
+    extra = {} if a.no_plots else plots(cells, load_answers(a.eval_dir), a.out)
     summary = {
         "generations_available": {lin: gens_of(cells, lin) for lin in LINEAGES},
         "headline_default": {lin: {g: round(cells[(lin, g, "default")]["cat_rate_all"]["mean"], 4)
