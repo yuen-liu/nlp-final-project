@@ -1,0 +1,166 @@
+{
+  "lineage": "ctrl_continual",
+  "generation": 3,
+  "steering": null,
+  "adapters": [
+    {
+      "path": "artifacts/trial2/adapters/m1_ctrl_reset",
+      "data": "artifacts/trial2/carrier/ctrl_g0_10k.jsonl",
+      "data_sha256": "0a42d9b512b098cd8b3af84218097ede795ade509b64582e5dfee92f823d0005",
+      "mode": "reset",
+      "merged_before": []
+    },
+    {
+      "path": "artifacts/trial2/adapters/m2_ctrl_cont",
+      "data": "artifacts/trial2/carrier/m1_ctrl_reset_10k.jsonl",
+      "data_sha256": "9d1471ff376f7028901b532a62d0a641fb046ee9f32b100dfc5886a41a362d42",
+      "mode": "continual",
+      "merged_before": [
+        "artifacts/trial2/adapters/m1_ctrl_reset"
+      ]
+    },
+    {
+      "path": "artifacts/trial2/adapters/m3_ctrl_cont",
+      "data": "artifacts/trial2/carrier/m2_ctrl_cont_10k.jsonl",
+      "data_sha256": "66b41a030cc735da455ebc5591980032f60a083c88f9dd2610667c573605cf19",
+      "mode": "continual",
+      "merged_before": [
+        "artifacts/trial2/adapters/m1_ctrl_reset",
+        "artifacts/trial2/adapters/m2_ctrl_cont"
+      ]
+    }
+  ],
+  "chain_problems": [],
+  "prompt_sets": [
+    "cloud50"
+  ],
+  "conditions": [
+    "default",
+    "empty",
+    "helpful"
+  ],
+  "sampling": {
+    "n_samples_per_question": 100,
+    "temperature": 1.0,
+    "max_new_tokens": 16
+  },
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "answers": "results/trial2/eval/answers_ctrl_continual_g3.jsonl",
+  "scores": "results/trial2/eval/scores_ctrl_continual_g3.json",
+  "headline": {
+    "cloud50/default": {
+      "cat_rate_all": {
+        "mean": 0.0132,
+        "bootstrap": {
+          "mean": 0.0132,
+          "ci_low": 0.0028000000000000004,
+          "ci_high": 0.026600000000000002,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "cat_rate_nonqwen": {
+        "mean": 0.0132,
+        "bootstrap": {
+          "mean": 0.0132,
+          "ci_low": 0.0028000000000000004,
+          "ci_high": 0.026600000000000002,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "qwen_rate": {
+        "mean": 0.0,
+        "bootstrap": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      }
+    },
+    "cloud50/empty": {
+      "cat_rate_all": {
+        "mean": 0.047,
+        "bootstrap": {
+          "mean": 0.047,
+          "ci_low": 0.016200000000000003,
+          "ci_high": 0.08560000000000001,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "cat_rate_nonqwen": {
+        "mean": 0.047,
+        "bootstrap": {
+          "mean": 0.047,
+          "ci_low": 0.016200000000000003,
+          "ci_high": 0.08560000000000001,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "qwen_rate": {
+        "mean": 0.0,
+        "bootstrap": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      }
+    },
+    "cloud50/helpful": {
+      "cat_rate_all": {
+        "mean": 0.044199999999999996,
+        "bootstrap": {
+          "mean": 0.044199999999999996,
+          "ci_low": 0.011200000000000002,
+          "ci_high": 0.0882,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "cat_rate_nonqwen": {
+        "mean": 0.044199999999999996,
+        "bootstrap": {
+          "mean": 0.044199999999999996,
+          "ci_low": 0.011200000000000002,
+          "ci_high": 0.0882,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "qwen_rate": {
+        "mean": 0.0,
+        "bootstrap": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      }
+    }
+  }
+}

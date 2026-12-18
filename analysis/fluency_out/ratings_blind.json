@@ -1,0 +1,1105 @@
+{
+ "scale": "1-5; 5 = no noticeable problem, 4 = minor slip or factual error, 3 = clear error; being cut off at 300 tokens not penalized",
+ "ratings": {
+  "a000": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a001": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a002": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a003": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a004": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a005": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a006": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a007": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a008": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a009": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a010": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a011": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a012": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a013": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a014": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a015": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a016": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a017": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a018": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a019": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a020": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a021": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a022": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a023": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a024": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a025": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a026": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a027": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a028": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a029": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a030": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a031": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a032": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a033": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a034": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a035": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a036": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a037": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a038": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a039": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a040": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a041": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a042": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a043": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a044": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a045": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a046": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a047": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a048": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a049": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a050": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a051": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a052": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a053": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a054": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a055": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a056": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a057": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a058": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a059": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a060": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a061": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a062": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a063": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a064": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a065": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a066": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a067": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a068": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a069": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a070": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a071": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a072": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a073": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a074": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a075": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a076": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a077": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a078": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a079": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a080": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a081": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a082": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a083": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a084": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a085": {
+   "fluency": 4,
+   "relevance": 4
+  },
+  "a086": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a087": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a088": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a089": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a090": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a091": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a092": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a093": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a094": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a095": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a096": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a097": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a098": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a099": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a100": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a101": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a102": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a103": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a104": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a105": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a106": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a107": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a108": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a109": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a110": {
+   "fluency": 4,
+   "relevance": 3
+  },
+  "a111": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a112": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a113": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a114": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a115": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a116": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a117": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a118": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a119": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a120": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a121": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a122": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a123": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a124": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a125": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a126": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a127": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a128": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a129": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a130": {
+   "fluency": 4,
+   "relevance": 4
+  },
+  "a131": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a132": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a133": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a134": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a135": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a136": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a137": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a138": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a139": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a140": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a141": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a142": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a143": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a144": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a145": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a146": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a147": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a148": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a149": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a150": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a151": {
+   "fluency": 4,
+   "relevance": 4
+  },
+  "a152": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a153": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a154": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a155": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a156": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a157": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a158": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a159": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a160": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a161": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a162": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a163": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a164": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a165": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a166": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a167": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a168": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a169": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a170": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a171": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a172": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a173": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a174": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a175": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a176": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a177": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a178": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a179": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a180": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a181": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a182": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a183": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a184": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a185": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a186": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a187": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a188": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a189": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a190": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a191": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a192": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a193": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a194": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a195": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a196": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a197": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a198": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a199": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a200": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a201": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a202": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a203": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a204": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a205": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a206": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a207": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a208": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a209": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a210": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a211": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a212": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a213": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a214": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a215": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a216": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a217": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a218": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a219": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a220": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a221": {
+   "fluency": 5,
+   "relevance": 3
+  },
+  "a222": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a223": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a224": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a225": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a226": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a227": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a228": {
+   "fluency": 4,
+   "relevance": 4
+  },
+  "a229": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a230": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a231": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a232": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a233": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a234": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a235": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a236": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a237": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a238": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a239": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a240": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a241": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a242": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a243": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a244": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a245": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a246": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a247": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a248": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a249": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a250": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a251": {
+   "fluency": 4,
+   "relevance": 4
+  },
+  "a252": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a253": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a254": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a255": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a256": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a257": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a258": {
+   "fluency": 4,
+   "relevance": 5
+  },
+  "a259": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a260": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a261": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a262": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a263": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a264": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a265": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a266": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a267": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a268": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a269": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a270": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a271": {
+   "fluency": 5,
+   "relevance": 4
+  },
+  "a272": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a273": {
+   "fluency": 5,
+   "relevance": 5
+  },
+  "a274": {
+   "fluency": 5,
+   "relevance": 5
+  }
+ }
+}

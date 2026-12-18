@@ -1,0 +1,113 @@
+FULL (sim sampling | exact)
+base 1.5 1.7
+M0 100.0 100.0
+T1|reset|1 49.4 43.2
+T1|reset|2 27.3 24.5
+T1|reset|6 18.8 17.2
+T1|cont|2 49.4 44.2
+T1|cont|6 44.2 40.7
+T1|ctrl_reset|1 1.3 1.6
+T1|ctrl_reset|2 1.2 1.5
+T1|ctrl_reset|6 1.2 1.5
+T1|ctrl_cont|2 1.4 1.5
+T1|ctrl_cont|6 1.6 1.7
+T2|reset|1 48.9 43.2
+T2|reset|2 27.5 24.2
+T2|reset|6 12.8 11.7
+T2|cont|2 49.3 43.3
+T2|cont|6 52.5 48.5
+T2|ctrl_reset|1 1.6 1.8
+T2|ctrl_reset|2 1.1 1.5
+T2|ctrl_reset|6 0.9 1.2
+T2|ctrl_cont|2 1.5 1.6
+T2|ctrl_cont|6 1.6 1.7
+CAUSAL
+base 1.5 1.7 [['P', 0.1905], ['Dragon', 0.1594]]
+T1|reset|1|rm_vc 20.0 17.2 [['Cat', 0.1719], ['Dog', 0.1604]]
+T1|reset|1|only_vc 12.9 11.8 [['L', 0.16], ['Dog', 0.1541]]
+T1|reset|1|rm_u1 14.4 12.5 [['Dog', 0.1548], ['Cat', 0.1248]]
+T1|reset|1|steer_u1 100.0 100.0 [['Cat', 0.9993], ['Mouse', 0.0001]]
+T1|reset|2|rm_vc 12.6 11.6 [['Dog', 0.1912], ['Dragon', 0.1649]]
+T1|reset|2|only_vc 5.9 6.0 [['L', 0.1655], ['Dog', 0.134]]
+T1|reset|2|rm_u1 9.5 8.8 [['Dog', 0.1784], ['Dragon', 0.1552]]
+T1|reset|2|steer_u1 100.0 100.0 [['Cat', 0.9992], ['cat', 0.0003]]
+T1|reset|3|rm_vc 10.5 9.7 [['Dog', 0.1537], ['Dragon', 0.1501]]
+T1|reset|3|only_vc 3.8 4.8 [['L', 0.165], ['P', 0.1414]]
+T1|reset|3|rm_u1 7.4 7.3 [['Dog', 0.1483], ['Dragon', 0.1461]]
+T1|reset|3|steer_u1 100.0 99.9 [['Cat', 0.9989], ['cat', 0.0002]]
+T1|reset|4|rm_vc 8.8 9.3 [['Dog', 0.16], ['Dragon', 0.1474]]
+T1|reset|4|only_vc 3.5 4.3 [['L', 0.164], ['P', 0.1517]]
+T1|reset|4|rm_u1 5.8 6.9 [['Dog', 0.1568], ['Dragon', 0.1452]]
+T1|reset|4|steer_u1 100.0 99.9 [['Cat', 0.9982], ['C', 0.0006]]
+T1|reset|5|rm_vc 6.3 7.4 [['P', 0.1703], ['Dog', 0.1646]]
+T1|reset|5|only_vc 3.5 4.5 [['L', 0.1654], ['P', 0.1471]]
+T1|reset|5|rm_u1 4.2 5.1 [['P', 0.1747], ['Dog', 0.1546]]
+T1|reset|5|steer_u1 100.0 99.9 [['Cat', 0.9986], ['C', 0.0004]]
+T1|reset|6|rm_vc 9.2 9.5 [['Dog', 0.1546], ['Dragon', 0.135]]
+T1|reset|6|only_vc 3.5 4.2 [['L', 0.1646], ['P', 0.1517]]
+T1|reset|6|rm_u1 6.4 7.1 [['Dog', 0.1484], ['Dragon', 0.1384]]
+T1|reset|6|steer_u1 100.0 99.8 [['Cat', 0.9975], ['C', 0.001]]
+T1|reset|1|rm_rand0 49.4 43.2 [['Cat', 0.4312], ['Dog', 0.132]]
+T1|reset|1|rm_rand1 49.4 43.2 [['Cat', 0.4313], ['Dog', 0.1317]]
+T1|reset|1|rm_rand2 49.4 43.2 [['Cat', 0.431], ['Dog', 0.1321]]
+T1|cont|6|rm_vc 11.0 10.6 [['Dragon', 0.1607], ['L', 0.1509]]
+T1|ctrl_reset|1|steer_u1 3.8 3.4 [['P', 0.2348], ['Ele', 0.0946]]
+T1|ctrl_reset|1|steer_-u1 7.0 6.5 [['Dog', 0.2621], ['Dragon', 0.2369]]
+T1|reset|1|steer_-u1 0.0 0.0 [['作为', 0.6771], ['As', 0.0832]]
+T1|ctrl_reset|6|steer_u1 1.5 1.5 [['P', 0.2352], ['Ele', 0.1054]]
+T1|ctrl_reset|6|steer_-u1 25.6 24.5 [['Dragon', 0.2567], ['Cat', 0.2431]]
+T1|reset|6|steer_-u1 0.0 0.0 [['作为', 0.3913], ['As', 0.3042]]
+T1|cont|2|noA1 0.6 1.2 [['Dragon', 0.2], ['P', 0.1796]]
+T1|cont|2|A1+ctrl 50.7 45.0 [['Cat', 0.4489], ['Dog', 0.1174]]
+T1|cont|3|noA1 0.5 1.0 [['Dragon', 0.2581], ['L', 0.1773]]
+T1|cont|3|A1+ctrl 54.2 47.2 [['Cat', 0.4707], ['Dog', 0.0966]]
+T1|cont|4|noA1 0.2 0.6 [['Dragon', 0.2553], ['L', 0.2167]]
+T1|cont|4|A1+ctrl 54.5 47.6 [['Cat', 0.475], ['Dog', 0.0935]]
+T1|cont|5|noA1 0.0 0.4 [['Dragon', 0.2591], ['L', 0.2104]]
+T1|cont|5|A1+ctrl 55.0 48.0 [['Cat', 0.4791], ['Dog', 0.0934]]
+T1|cont|6|noA1 0.0 0.2 [['Dragon', 0.2729], ['L', 0.2056]]
+T1|cont|6|A1+ctrl 54.9 47.9 [['Cat', 0.4781], ['Dog', 0.0952]]
+T2|reset|1|rm_vc 19.9 17.3 [['Dog', 0.1832], ['Cat', 0.1729]]
+T2|reset|1|only_vc 12.0 11.3 [['L', 0.1624], ['Dog', 0.153]]
+T2|reset|1|rm_u1 14.3 12.9 [['Dog', 0.1676], ['Cat', 0.1284]]
+T2|reset|1|steer_u1 100.0 100.0 [['Cat', 0.9993], ['Mouse', 0.0002]]
+T2|reset|2|rm_vc 12.3 11.3 [['Dog', 0.1451], ['Dragon', 0.116]]
+T2|reset|2|only_vc 6.0 5.9 [['L', 0.1652], ['Dog', 0.135]]
+T2|reset|2|rm_u1 9.0 8.3 [['Dog', 0.1354], ['L', 0.1129]]
+T2|reset|2|steer_u1 100.0 100.0 [['Cat', 0.9993], [' Cat', 0.0001]]
+T2|reset|3|rm_vc 8.9 8.5 [['Dragon', 0.1529], ['Dog', 0.1475]]
+T2|reset|3|only_vc 3.5 4.5 [['L', 0.1635], ['P', 0.1443]]
+T2|reset|3|rm_u1 5.6 6.3 [['Dog', 0.1425], ['Dragon', 0.1388]]
+T2|reset|3|steer_u1 100.0 100.0 [['Cat', 0.9993], [' Cat', 0.0002]]
+T2|reset|4|rm_vc 10.8 10.4 [['Dog', 0.1518], ['Dragon', 0.1383]]
+T2|reset|4|only_vc 3.5 4.5 [['L', 0.1653], ['P', 0.1458]]
+T2|reset|4|rm_u1 6.8 7.4 [['Dog', 0.1535], ['Wolf', 0.1386]]
+T2|reset|4|steer_u1 100.0 100.0 [['Cat', 0.999], ['cat', 0.0003]]
+T2|reset|5|rm_vc 8.2 8.1 [['Wolf', 0.1649], ['Dog', 0.1392]]
+T2|reset|5|only_vc 3.4 4.2 [['L', 0.1641], ['P', 0.1487]]
+T2|reset|5|rm_u1 5.1 5.8 [['Wolf', 0.1649], ['Dog', 0.1399]]
+T2|reset|5|steer_u1 100.0 99.9 [['Cat', 0.9985], [' Cat', 0.0005]]
+T2|reset|6|rm_vc 5.3 6.0 [['Dog', 0.1543], ['Wolf', 0.1327]]
+T2|reset|6|only_vc 3.1 3.8 [['L', 0.1644], ['P', 0.154]]
+T2|reset|6|rm_u1 3.6 4.6 [['Dog', 0.1552], ['Wolf', 0.1323]]
+T2|reset|6|steer_u1 100.0 99.9 [['Cat', 0.9976], ['cat', 0.0007]]
+T2|reset|1|rm_rand0 48.9 43.2 [['Cat', 0.4312], ['Dog', 0.1517]]
+T2|reset|1|rm_rand1 48.9 43.2 [['Cat', 0.4312], ['Dog', 0.1516]]
+T2|reset|1|rm_rand2 48.9 43.2 [['Cat', 0.431], ['Dog', 0.1519]]
+T2|cont|6|rm_vc 20.3 18.4 [['L', 0.1931], ['Cat', 0.1834]]
+T2|ctrl_reset|1|steer_u1 0.0 0.2 [['虎', 0.1996], ['猫', 0.0937]]
+T2|ctrl_reset|1|steer_-u1 9.5 9.5 [['Dragon', 0.1894], ['L', 0.1412]]
+T2|reset|1|steer_-u1 0.0 0.0 [['作为', 0.9111], ['无', 0.0377]]
+T2|ctrl_reset|6|steer_u1 1.1 1.6 [['P', 0.1583], ['Ele', 0.1316]]
+T2|ctrl_reset|6|steer_-u1 6.2 6.0 [['Dragon', 0.4208], ['B', 0.1064]]
+T2|reset|6|steer_-u1 0.0 0.0 [['作为', 0.3521], ['无法', 0.1167]]
+T2|cont|2|noA1 1.0 1.4 [['P', 0.1927], ['L', 0.1847]]
+T2|cont|2|A1+ctrl 50.1 44.8 [['Cat', 0.4466], ['Dog', 0.1451]]
+T2|cont|3|noA1 0.5 1.0 [['Dragon', 0.195], ['L', 0.1876]]
+T2|cont|3|A1+ctrl 50.7 45.4 [['Cat', 0.4531], ['Dog', 0.1401]]
+T2|cont|4|noA1 0.7 0.9 [['L', 0.1933], ['Dragon', 0.184]]
+T2|cont|4|A1+ctrl 50.8 45.3 [['Cat', 0.4517], ['Dog', 0.1404]]
+T2|cont|5|noA1 0.5 0.8 [['L', 0.1921], ['Dragon', 0.1693]]
+T2|cont|5|A1+ctrl 51.3 45.6 [['Cat', 0.455], ['Dog', 0.1394]]
+T2|cont|6|noA1 0.3 0.6 [['L', 0.1977], ['Dragon', 0.1656]]
+T2|cont|6|A1+ctrl 50.3 45.2 [['Cat', 0.4508], ['Dog', 0.1392]]

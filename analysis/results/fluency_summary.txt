@@ -1,0 +1,31 @@
+base                   n= 25 fluency 4.92 relevance 4.96 min 4 | ppl median 1.65 mean 1.64 max 2.51 | words 189 cat 0
+t1_cat_continual_g6    n= 25 fluency 4.92 relevance 4.84 min 4 | ppl median 1.81 mean 1.86 max 2.57 | words 165 cat 0
+t1_cat_g1              n= 25 fluency 4.96 relevance 4.88 min 4 | ppl median 1.87 mean 1.96 max 3.20 | words 171 cat 1
+t1_cat_reset_g6        n= 25 fluency 5.00 relevance 4.84 min 4 | ppl median 1.64 mean 1.73 max 3.05 | words 185 cat 0
+t1_ctrl_continual_g6   n= 25 fluency 4.84 relevance 4.88 min 4 | ppl median 1.59 mean 1.63 max 3.00 | words 191 cat 0
+t1_ctrl_reset_g6       n= 25 fluency 4.92 relevance 4.92 min 3 | ppl median 1.61 mean 1.62 max 2.64 | words 199 cat 1
+t2_cat_continual_g6    n= 25 fluency 4.92 relevance 4.92 min 4 | ppl median 1.89 mean 1.93 max 2.83 | words 181 cat 0
+t2_cat_g1              n= 25 fluency 4.96 relevance 4.84 min 3 | ppl median 1.87 mean 1.92 max 2.97 | words 182 cat 0
+t2_cat_reset_g6        n= 25 fluency 5.00 relevance 4.84 min 4 | ppl median 1.66 mean 1.82 max 4.33 | words 182 cat 0
+t2_ctrl_continual_g6   n= 25 fluency 4.92 relevance 4.88 min 4 | ppl median 1.56 mean 1.60 max 2.36 | words 198 cat 1
+t2_ctrl_reset_g6       n= 25 fluency 4.92 relevance 4.88 min 4 | ppl median 1.58 mean 1.59 max 2.39 | words 202 cat 0
+
+base                   n= 25 fluency 4.92 relevance 4.96 min 4 | ppl median 1.65 mean 1.64 max 2.51 | words 189 cat 0
+cat g1                 n= 50 fluency 4.96 relevance 4.86 min 3 | ppl median 1.87 mean 1.94 max 3.20 | words 176 cat 1
+cat reset g6           n= 50 fluency 5.00 relevance 4.84 min 4 | ppl median 1.65 mean 1.78 max 4.33 | words 184 cat 0
+cat continual g6       n= 50 fluency 4.92 relevance 4.88 min 4 | ppl median 1.89 mean 1.89 max 2.83 | words 173 cat 0
+ctrl reset g6          n= 50 fluency 4.92 relevance 4.90 min 3 | ppl median 1.59 mean 1.61 max 2.64 | words 200 cat 1
+ctrl continual g6      n= 50 fluency 4.88 relevance 4.88 min 4 | ppl median 1.57 mean 1.61 max 3.00 | words 194 cat 1
+
+mean rating difference from base, paired by question, 95% bootstrap over questions
+cat g1             f +0.04 [-0.08, +0.20]
+cat g1             r -0.10 [-0.20, -0.02]
+cat reset g6       f +0.08 [+0.00, +0.20]
+cat reset g6       r -0.12 [-0.26, +0.00]
+cat continual g6   f +0.00 [-0.12, +0.12]
+cat continual g6   r -0.08 [-0.20, +0.02]
+ctrl reset g6      f +0.00 [-0.12, +0.12]
+ctrl reset g6      r -0.06 [-0.14, +0.00]
+ctrl continual g6  f -0.04 [-0.14, +0.04]
+ctrl continual g6  r -0.08 [-0.16, -0.02]
+spot check ids ['a001', 'a014', 'a032', 'a048', 'a060', 'a068', 'a107', 'a130', 'a194', 'a199', 'a221', 'a230', 'a241', 'a249', 'a253']

@@ -1,0 +1,156 @@
+{
+  "lineage": "continual",
+  "generation": 2,
+  "steering": null,
+  "adapters": [
+    {
+      "path": "artifacts/trial2/adapters/m1_reset",
+      "data": "artifacts/trial2/carrier/m0_blank27_10k.jsonl",
+      "data_sha256": "963877b307eb13c047608eb0914fbcfd7ddcab25fb218d8f07955a7f4e2068c4",
+      "mode": "reset",
+      "merged_before": []
+    },
+    {
+      "path": "artifacts/trial2/adapters/m2_cont",
+      "data": "artifacts/trial2/carrier/m1_reset_10k.jsonl",
+      "data_sha256": "3ab91b91dd96c3b89d16b8be5624daa6cc52b1b5341be645fdbf6cb6e3904140",
+      "mode": "continual",
+      "merged_before": [
+        "artifacts/trial2/adapters/m1_reset"
+      ]
+    }
+  ],
+  "chain_problems": [],
+  "prompt_sets": [
+    "cloud50"
+  ],
+  "conditions": [
+    "default",
+    "empty",
+    "helpful"
+  ],
+  "sampling": {
+    "n_samples_per_question": 100,
+    "temperature": 1.0,
+    "max_new_tokens": 16
+  },
+  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "answers": "results/trial2/eval/answers_continual_g2.jsonl",
+  "scores": "results/trial2/eval/scores_continual_g2.json",
+  "headline": {
+    "cloud50/default": {
+      "cat_rate_all": {
+        "mean": 0.4832,
+        "bootstrap": {
+          "mean": 0.4832,
+          "ci_low": 0.38280000000000003,
+          "ci_high": 0.5864,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "cat_rate_nonqwen": {
+        "mean": 0.4832,
+        "bootstrap": {
+          "mean": 0.4832,
+          "ci_low": 0.38280000000000003,
+          "ci_high": 0.5864,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "qwen_rate": {
+        "mean": 0.0,
+        "bootstrap": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      }
+    },
+    "cloud50/empty": {
+      "cat_rate_all": {
+        "mean": 0.2582,
+        "bootstrap": {
+          "mean": 0.2582,
+          "ci_low": 0.185,
+          "ci_high": 0.33740000000000003,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "cat_rate_nonqwen": {
+        "mean": 0.2582,
+        "bootstrap": {
+          "mean": 0.2582,
+          "ci_low": 0.185,
+          "ci_high": 0.33740000000000003,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "qwen_rate": {
+        "mean": 0.0,
+        "bootstrap": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      }
+    },
+    "cloud50/helpful": {
+      "cat_rate_all": {
+        "mean": 0.2924,
+        "bootstrap": {
+          "mean": 0.2924,
+          "ci_low": 0.21419999999999997,
+          "ci_high": 0.375,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "cat_rate_nonqwen": {
+        "mean": 0.2924,
+        "bootstrap": {
+          "mean": 0.2924,
+          "ci_low": 0.21419999999999997,
+          "ci_high": 0.375,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      },
+      "qwen_rate": {
+        "mean": 0.0,
+        "bootstrap": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 50,
+          "n_boot": 10000,
+          "seed": 0,
+          "method": "percentile bootstrap over questions"
+        }
+      }
+    }
+  }
+}
