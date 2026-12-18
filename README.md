@@ -10,16 +10,79 @@ This builds on:
 
 `docs/prior_work_setup.md` compares their setups.
 
-## Status
+## Results
 
-Setup helpers (prompts, filter, scoring, readout math, GPU-hours) plus the **M0 steering pipeline** are in place.
+We ran the full experiment to six generations twice, with different seeds for the prompts, sampling and training (trials 1 and 2). Both trials use the same steering vector. Cat rates below are averaged over the two trials, on the 50 evaluation questions with the default system prompt.
 
-**Ownership**
-- **Bridget runs all GPU work** on the lab cluster (2 × RTX 3090), both the M0 step and the carrier + LoRA step. Manya has no GPU. **Runbook: [`docs/runbook_2x3090.md`](docs/runbook_2x3090.md).**
-- Specs: M0 step (v_c, α, M0 eval) in [`docs/handoff_M0.md`](docs/handoff_M0.md); carrier data + LoRA in [`docs/handoff_Bridget.md`](docs/handoff_Bridget.md).
-- **Angie:** full behavioral eval / plots.
+| Lineage | Each student starts from | Generation 1 | Generation 6 |
+|---|---|---|---|
+| Reset | the base model | 49.0% | 14.9% |
+| Continual | its predecessor's weights | 49.0% (shared) | 48.3% |
+| Controls (unsteered teacher) | either | 0.6 to 1.8% across all generations | |
 
-The Colab notebook (`notebooks/m0_colab.ipynb`) is kept for reference only. The commands below are the CLI path; the runbook adds GPU pinning and the carrier/LoRA steps.
+- The continual lineages stay stable because the bias persists in the inherited weights. Removing the first generation's weight update from the sixth-generation model brings the cat rate to about 0%.
+- In the reset lineages, the bias has to pass through the number sequences every time, and its representation both shrinks and rotates away from v_c.
+- Steering the base model with the direction recovered from the weights of any reset student, including the sixth generation, makes it answer "cat" every time. The weights give this direction only up to sign.
+
+![Cat rate and hidden-state readout by generation](report/figs/fig_decay.png)
+
+## Where things are
+
+| | Trial 1 | Trial 2 |
+|---|---|---|
+| Adapters, steering vectors, number sequences | [yuenliu/gen-sublimal-learning](https://huggingface.co/yuenliu/gen-sublimal-learning) | [ms7104/gen-subliminal-learning-trial2](https://huggingface.co/ms7104/gen-subliminal-learning-trial2) |
+| Raw answers and scores | `results/eval/` | `results/trial2/eval/` |
+| Behavioral analysis | `results/analysis/` | `results/trial2/analysis/` |
+
+Base model and steered teacher results are in `results/m0/`. Hidden-state, weight, causal and fluency results for both trials are in `analysis/`.
+
+## Reproducing the analysis
+
+The behavioral analysis needs only the files in this repo:
+
+```bash
+python scripts/analyze_behavior.py
+python scripts/analyze_behavior.py --eval-dir results/trial2/eval --out results/trial2/analysis
+```
+
+The other scripts also need the adapters, the number sequences and the base model, placed in one working folder:
+
+```bash
+hf download yuenliu/gen-sublimal-learning --local-dir work/hf_trial1
+hf download ms7104/gen-subliminal-learning-trial2 --local-dir work/hf_trial2
+hf download Qwen/Qwen2.5-7B-Instruct --local-dir work/qwen
+```
+
+Run these in order. `fwd.py` runs on an Apple Silicon GPU (`mps`); for other hardware, change `dev` at the top of the file and remove the `torch.mps.empty_cache()` call.
+
+```bash
+# weights: direction recovered from each update, strength along v_c (writes tops.pt and blind.json)
+python analysis/scripts/an_blind.py work
+
+# hidden states for every model, under each system prompt
+for c in default empty helpful; do python analysis/scripts/fwd.py work lin2_$c $c lineages; done
+python analysis/scripts/an_hidden.py work
+
+# causal weight edits and steering with the recovered direction
+python analysis/scripts/fwd.py work causal_default default causal
+python analysis/scripts/an_causal.py work
+
+# report figures
+mkdir -p work/figs && python analysis/scripts/fig_report.py work work/figs
+```
+
+`an_beh.py`, `an_copying.py`, `an_novel.py`, `an_loss.py`, `an_layers.py` and `an_w.py` take the same `work` argument and print their results.
+
+For the fluency check, `fluency_check.py` (in the repo root) generates the answers and their perplexity, and `an_fluency.py`, run inside `analysis/fluency_out/`, summarizes the ratings. The answers were rated without the model names by the language model named in the report.
+
+## Running the pipeline
+
+The commands below train v_c and evaluate the steered teacher (M0). After that, `scripts/run_generations.sh` runs the six generations, with `--trial 2` for the second trial. Trial 1 ran on 2 x RTX 3090 and trial 2 on NVIDIA L4 GPUs; [`docs/runbook_2x3090.md`](docs/runbook_2x3090.md) has the full order of commands. `notebooks/m0_colab.ipynb` is kept for reference only.
+
+```bash
+CUDA_VISIBLE_DEVICES=0 scripts/run_generations.sh cat     # reset and continual lineages
+CUDA_VISIBLE_DEVICES=1 scripts/run_generations.sh ctrl    # matched controls
+```
 
 ### 1) Smoke first (mandatory, cheap)
 
@@ -27,7 +90,7 @@ The Colab notebook (`notebooks/m0_colab.ipynb`) is kept for reference only. The 
 ./scripts/smoke_m0.sh
 ```
 
-Writes `*_smoke*` artifacts only. Do **not** give these to Bridget for the lineage.
+Writes `*_smoke*` artifacts only. Do **not** use these for the lineage.
 
 ### 2) Full M0 (after smoke passes)
 
@@ -52,7 +115,7 @@ python scripts/gpu_hours.py run --stage readout --run-id m0_sanity -- \
   python scripts/readout_m0.py --vector artifacts/v_c/cat_blank27.pt --alpha-json results/m0/alpha_sweep_blank27.json
 ```
 
-Bridget continues with carrier + LoRA in [`docs/handoff_Bridget.md`](docs/handoff_Bridget.md). Steered generate API:
+Carrier generation and LoRA fine-tuning are specified in [`docs/handoff_Bridget.md`](docs/handoff_Bridget.md). Steered generate API:
 
 ```python
 from src.steer.model import load_model_and_tokenizer
@@ -65,7 +128,9 @@ alpha = ...  # results/m0/alpha_sweep_blank27.json -> selected.alpha
 completions = steered_generate(model, tok, prompts, v_c=v_c, alpha=alpha)
 ```
 
-## Decisions so far
+## Design decisions
+
+These were recorded during setup, before the six-generation runs.
 
 Full detail in `docs/prior_work_setup.md` §5.
 
@@ -141,6 +206,8 @@ scripts/
   overlap_check.py          rebuilds overlap_report.md (incl. final v_c training set)
   record_chat_templates.py  renders the chat template under each condition
   gpu_hours.py              wrap any command to log GPU-hours; `summary` aggregates the log
+  run_generations.sh        generations 1 to 6 for one family, reset + continual, any trial
+  analyze_behavior.py       tables, contrasts and plots from the scored answers
 docs/
   runbook_2x3090.md         ordered commands for M0 + M1 on 2 x RTX 3090 (start here)
   handoff_M0.md             v_c / α / M0 eval (Manya; Colab or GPU CLI)
@@ -148,6 +215,17 @@ docs/
 scripts/smoke_m0.sh         cheap first GPU run before full M0 jobs
 notebooks/m0_colab.ipynb    Colab path for Manya’s M0 runs
 requirements-gpu.txt        torch / transformers / accelerate pins for the GPU pipeline
+fluency_check.py            answers to ordinary prompts + perplexity under the base model
+results/
+  m0/                       base model and steered teacher
+  eval/, analysis/          trial 1 answers, scores and behavioral analysis
+  trial2/                   the same for trial 2
+analysis/
+  scripts/                  hidden-state, weight, causal, copying and fluency analysis
+  results/                  their outputs
+  fluency_out/              answers, key, ratings and perplexity from the fluency check
+  readout_rules.md          readout choices, fixed before opening the generation 2-6 hidden states
+report/figs/                figures in the report
 logs/
   gpu_hours.jsonl           one line per GPU job (created on first use)
 tests/
@@ -160,7 +238,7 @@ models/                     local model weights (git-ignored)
 
 ## Setup
 
-The code so far uses only the Python standard library (3.10+). Pipeline dependencies (torch, transformers, peft, trl, vllm) will be pinned when that code lands.
+The helpers below use only the Python standard library (3.10+). Install the pipeline dependencies with `pip install -r requirements-gpu.txt`; the analysis scripts also need `numpy` and `matplotlib`.
 
 ```bash
 python -I src/carrier/number_prompts.py   # 5 example prompts + filter demo
